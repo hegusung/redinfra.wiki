@@ -95,10 +95,28 @@ c2:
     - 80
     - 443
   dns_proxy:
-    - www.redteamdevdomain.link
+    - www.redteamdomain.com
   local_ip: 192.168.56.101
   ansible:
     - playbook: install_web.yml
+      args:
+        web_domains:
+          - site: www.redteamdomain.com
+            locations: 
+              - location: /payloads/
+                fallback_path: /
+                allow:
+                  country:
+                    - ES
+                  ASN: []
+                disallow:
+                  country: []
+                  ASN:
+                    - Microsoft
+                    - AWS
+                    - Google
+              - location: /c2/
+                proxy: http://127.0.0.1:82
 ```
 
 ## Standalone mail server (with SendGrid)
