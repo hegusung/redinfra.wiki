@@ -184,7 +184,7 @@ c2:
     - 80
     - 443
   dns_proxy:
-    - c2.redteamdevdomain.link
+    - c2.redteamdomain.com
   local_ip: 192.168.56.101
   ansible:
     - playbook: install_mythic.yml
