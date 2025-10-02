@@ -243,6 +243,33 @@ phishing:
             usageLocation: US
 ```
 
+## RedELK redirs.tgz install
+
+This config installs the redirs.tgz on the destination server to send logs to RedELK
+```
+[... web server config ...]
+    - playbook: install_redelk_redirectors.yml
+      args:
+        redirector_tgz: redirs.tgz 
+        filebeatid: c2
+        scenario_name: test_scenario
+        redelk_url: 192.168.1.52:5044
+```
+
+## RedELK c2servers.tgz install
+
+This config installs the c2servers.tgz on the destination server to send logs to RedELK
+```
+[... c2 server config ...]
+    - playbook: install_redelk_c2.yml
+      args:
+        c2_tgz: c2servers.tgz 
+        filebeatid: c2
+        scenario_name: test_scenario
+        redelk_url: 192.168.1.52:5044
+```
+
+
 
 # Adding a template
 
