@@ -198,6 +198,37 @@ c2:
           - CustomContainer 
 ```
 
+## WebDAV server
+
+This config exposes a WebDAV server on the internet, can be useful for specific payloads
+```
+webdav:
+  region: eu-west-3
+  instance_type: t2.micro
+  ports:
+    - 80
+    - 443
+  dns_A:
+    - webdav.domain.com
+  local_ip: 192.168.1.53
+  ansible:
+    - playbook: install_webdav.yml
+      args:
+        web_domains:
+          - site: webdav.domain.com
+            letsencrypt: true
+            letsencrypt_email: "admin@domain.com"
+            backend_name: webdav
+            fallback_path: https://google.com/
+            allow:
+              country:
+                - ES
+              ASN: []
+            disallow:
+              country: []
+              ASN: []
+```
+
 ## Responder server
 
 This config exposes a Responder on the internet, can be useful for specific payloads
